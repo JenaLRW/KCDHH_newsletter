@@ -194,6 +194,50 @@ img.base {
   font-weight: 600;
 }
 
+/* Santa flyover — img/santa-sleigh.png is a looping transparent APNG.
+   .santa-flight covers the whole browser window and slides left → right
+   (and climbs); the sleigh is shifted back by its own width so it starts
+   off-screen. */
+.santa-flight {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.santa-flight.is-flying {
+  visibility: visible;
+  animation: santa-fly 7s linear forwards;
+}
+
+.santa-sleigh {
+  position: absolute;
+  top: 45%;
+  left: 0;
+  width: clamp(260px, 45vw, 640px);
+  height: auto;
+  transform: translateX(-100%);
+}
+
+@keyframes santa-fly {
+  from {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  /* hold full opacity, then fade out over the last stretch of the flight */
+  65% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0;
+  }
+  to {
+    transform: translate(100%, -30%);
+    opacity: 0;
+  }
+}
+
 /* ============================================================
  UTILITY BAR
     ============================================================ */
